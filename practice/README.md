@@ -15,6 +15,8 @@ Same files as the templates, but each one has only the **shape** (comments + `TO
 4. Only then compare with the reference and note what you missed.
 5. Redo the same file a week later from a blank file. When you can do it without looking, move on.
 
+## Also here
+- `practice/rag/`: write `app/search.py` (BM25, cosine, RRF, filters). `cd practice/rag && uv sync && uv run pytest -q` — 4 tests.
 - `practice/mcp-remote/`: write the `TokenAuth` middleware in `remote_server.py`. `cd practice/mcp-remote && uv sync && uv run pytest -q` — 6 tests.
 
 ## Reset to blank
