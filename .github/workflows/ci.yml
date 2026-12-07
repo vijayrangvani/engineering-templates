@@ -40,9 +40,10 @@ jobs:
         if: matrix.app != 'llm' && matrix.app != 'python'   # these two folders are scripts without tests
         shell: bash
         run: |
+          # --cov prints how much code the tests ran (report only, no threshold); pytest-cov is added just for CI.
           # On failure, turn the error lines into GitHub annotations (visible on the run page).
           set +e   # GitHub's bash runs with -e; turn it off so we reach the error-reporting line
-          uv run pytest -q --tb=short -rf 2>&1 | tee pytest.log; code=${PIPESTATUS[0]}
+          uv run --with pytest-cov pytest -q --tb=short -rf --cov=. --cov-report=term:skip-covered 2>&1 | tee pytest.log; code=${PIPESTATUS[0]}
           if [ $code -ne 0 ]; then grep -E '^E |^FAILED' pytest.log | head -8 | sed 's/^/::error::/'; fi
           exit $code
 

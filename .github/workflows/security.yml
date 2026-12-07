@@ -1,0 +1,41 @@
+# TEMPLATE: security checks on every push / PR + weekly (new CVEs appear even when code doesn't change).
+# Shape: secrets scan over git history -> dependency audit per folder (locked versions, prod deps only)
+name: security
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "17 3 * * 1"                   # Mondays 03:17 UTC
+
+permissions:
+  contents: read
+
+jobs:
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0                   # full history: a key deleted later is still leaked
+      - name: gitleaks (fails if a secret-looking string is committed)
+        run: |
+          docker run --rm -v "$PWD:/repo" ghcr.io/gitleaks/gitleaks:v8.28.0 git /repo --redact --verbose
+
+  dependencies:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        app: [fastapi-app, auth-jwt, llm-testing, llm-streaming, mcp-server, async-jobs, observability, rag, llm, python]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: astral-sh/setup-uv@v7
+      - name: pip-audit on the locked production dependencies
+        run: |
+          uv export --frozen --no-dev --no-hashes --format requirements-txt > /tmp/req.txt
+          uvx pip-audit -r /tmp/req.txt --disable-pip --no-deps --progress-spinner off
