@@ -8,3 +8,8 @@ k8s/02-secret.yaml
 .terraform/
 *.tfstate*
 *.tfvars
+
+# coverage data
+.coverage
+.coverage.*
+htmlcov/

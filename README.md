@@ -48,3 +48,6 @@ cd ../docker && docker compose up -d --build   # Postgres + Redis, runs migratio
 
 ## Not covered yet (add when a project needs it)
 Refresh tokens · Celery / arq workers · Helm · deploying from CI to a cloud
+
+## License
+MIT — see [LICENSE](LICENSE).

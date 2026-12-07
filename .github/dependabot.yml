@@ -1,0 +1,16 @@
+# Dependabot opens PRs when a dependency or GitHub Action has a newer (or patched) version.
+# Grouped weekly so you review one PR per ecosystem, not dozens. CI must pass before you merge.
+version: 2
+updates:
+  - package-ecosystem: uv                 # reads pyproject.toml + uv.lock
+    directories: ["/fastapi-app", "/auth-jwt", "/llm-testing", "/llm-streaming", "/mcp-server",
+                  "/async-jobs", "/observability", "/rag", "/llm", "/python"]
+    schedule: { interval: weekly }
+    groups:
+      python-deps: { patterns: ["*"] }
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule: { interval: weekly }
+    groups:
+      actions: { patterns: ["*"] }
