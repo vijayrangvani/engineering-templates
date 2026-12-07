@@ -1,0 +1,21 @@
+# Managed with uv:  uv sync  (creates .venv with the exact versions in uv.lock)
+#   add a package:  uv add <pkg>        dev-only:  uv add --dev <pkg>
+#   run anything:   uv run pytest  /  uv run python -m evals.run_eval
+[project]
+name = "rag-practice"
+version = "0.1.0"
+description = "RAG: structure-aware chunking, PDF ingest, hybrid search, grounded answers, retrieval evals"
+requires-python = ">=3.14"             # keep equal to .python-version
+dependencies = [
+    
+    
+]
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.17"]
+
+[tool.uv]
+package = false                        # an app / script folder, not an installable library
+
+[tool.ruff]
+target-version = "py314"

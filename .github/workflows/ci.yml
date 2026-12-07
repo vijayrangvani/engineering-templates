@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false                       # one folder failing doesn't cancel the others
       matrix:                                # same steps, run once per folder (in parallel)
-        app: [fastapi-app, auth-jwt, llm-testing, llm-streaming, mcp-server, async-jobs, observability, llm, python]
+        app: [fastapi-app, auth-jwt, llm-testing, llm-streaming, mcp-server, async-jobs, observability, rag, llm, python]
     defaults:
       run:
         working-directory: ${{ matrix.app }} # all `run:` steps execute in this folder
@@ -45,6 +45,10 @@ jobs:
           uv run pytest -q --tb=short -rf 2>&1 | tee pytest.log; code=${PIPESTATUS[0]}
           if [ $code -ne 0 ]; then grep -E '^E |^FAILED' pytest.log | head -8 | sed 's/^/::error::/'; fi
           exit $code
+
+      - name: Retrieval eval gate (offline embedder = wiring check; use --embedder openai for real quality)
+        if: matrix.app == 'rag'
+        run: uv run python -m evals.run_eval --min-recall 0.8
 
       - name: Migrations match models
         if: matrix.app == 'fastapi-app'      # step runs only for this folder
