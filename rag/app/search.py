@@ -25,7 +25,7 @@ def tokenize(text: str) -> list[str]:
 
 
 def cosine(a: list[float], b: list[float]) -> float:
-    dot = sum(x * y for x, y in zip(a, b))
+    dot = sum(x * y for x, y in zip(a, b, strict=True))
     na, nb = math.sqrt(sum(x * x for x in a)), math.sqrt(sum(y * y for y in b))
     return dot / (na * nb) if na and nb else 0.0
 
@@ -49,7 +49,7 @@ class HybridIndex:
         df = Counter(t for toks in self.tokens.values() for t in set(toks))
         n = len(chunks)
         self.idf = {t: math.log(1 + (n - d + 0.5) / (d + 0.5)) for t, d in df.items()}   # rare words weigh more
-        self.vectors = dict(zip(self.chunks, embed([c.text for c in chunks]))) if chunks else {}
+        self.vectors = dict(zip(self.chunks, embed([c.text for c in chunks]), strict=True)) if chunks else {}
 
     def _allowed(self, where: dict | None) -> list[str]:
         """Metadata filter BEFORE ranking: a filtered-out chunk can never sneak into the answer."""

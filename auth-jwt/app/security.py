@@ -12,7 +12,7 @@ import jwt
 from pwdlib import PasswordHash
 
 log = logging.getLogger(__name__)
-DEV_SECRET = "dev-only-change-me-dev-only-change-me"
+DEV_SECRET = "dev-only-change-me-dev-only-change-me"  # noqa: S105  dev-only; load_secret refuses it outside dev
 
 
 def load_secret(env: dict[str, str]) -> str:

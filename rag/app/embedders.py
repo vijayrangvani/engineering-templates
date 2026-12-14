@@ -13,7 +13,7 @@ def hash_embed(texts: list[str], dim: int = 256) -> list[list[float]]:
     for text in texts:
         v = [0.0] * dim
         for tok in tokenize(text):
-            v[int(hashlib.md5(tok.encode()).hexdigest(), 16) % dim] += 1.0   # "hashing trick" bag of words
+            v[int(hashlib.md5(tok.encode(), usedforsecurity=False).hexdigest(), 16) % dim] += 1.0   # "hashing trick" bag of words
         out.append(v)
     return out
 

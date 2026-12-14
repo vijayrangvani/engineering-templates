@@ -1,0 +1,9 @@
+# Shared lint rules for every folder (folders have no [tool.ruff] of their own, so ruff finds this file).
+# Defaults E/F stay on; added: B = likely bugs (mutable defaults, bare except…), S = security (bandit rules).
+# Formatting is NOT enforced here on purpose: it would break the hand-aligned teaching comments.
+[lint]
+extend-select = ["B", "S"]
+
+[lint.per-file-ignores]
+"**/tests/**" = ["S101", "S105", "S106", "S107"]   # asserts and fake test passwords/tokens are fine in tests
+"**/evals/**" = ["S101"]
