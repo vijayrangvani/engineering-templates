@@ -34,7 +34,7 @@ def ingest(docs: dict[str, str]) -> None:
     points, pid = [], 0
     for source, text in docs.items():
         chunks = chunk(text)
-        for c, vec in zip(chunks, embed(chunks)):
+        for c, vec in zip(chunks, embed(chunks), strict=True):
             points.append(PointStruct(id=pid, vector=vec, payload={"text": c, "source": source}))
             pid += 1
     qdrant.upsert(COLLECTION, points)

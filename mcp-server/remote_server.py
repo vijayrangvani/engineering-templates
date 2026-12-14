@@ -95,8 +95,8 @@ async def _json(send, status: int, body: dict, extra: list | None = None):
 
 # stateless + JSON responses: each request stands alone, easy to scale behind a load balancer.
 # host="0.0.0.0" disables the SDK's localhost-only Host check so tunnels/domains work — the token is the guard.
-app = TokenAuth(mcp.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0"))
+app = TokenAuth(mcp.streamable_http_app(stateless_http=True, json_response=True, host="0.0.0.0"))  # noqa: S104  see comment above
 
 if __name__ == "__main__":
     print(f"MCP at http://localhost:{PORT}/mcp (Bearer token required) · health at /health · writes={ENABLE_WRITES}")
-    uvicorn.run(app, host="0.0.0.0", port=PORT)   # behind a reverse proxy in production; bind 127.0.0.1 there
+    uvicorn.run(app, host="0.0.0.0", port=PORT)  # noqa: S104  containers need it; behind a reverse proxy in production

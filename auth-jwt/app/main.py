@@ -38,7 +38,7 @@ class UserOut(BaseModel):
 
 class Token(BaseModel):
     access_token: str
-    token_type: str = "bearer"
+    token_type: str = "bearer"  # noqa: S105  OAuth2 token type name, not a secret
 
 
 # ---- dependencies: reusable "who is calling?" checks ----

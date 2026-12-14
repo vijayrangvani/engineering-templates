@@ -18,4 +18,5 @@ dev = ["pytest>=9.2.0", "httpx>=0.29.0", "ruff>=0.17.6"]
 package = false                        # an app / script folder, not an installable library
 
 [tool.ruff]
+extend = "../ruff.toml"                # shared rules (B, S) from the repo root
 target-version = "py314"
